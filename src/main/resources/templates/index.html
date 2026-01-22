@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Spring REST MVC</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: #fff;
+            width: 350px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            animation: fadeIn 0.4s ease;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 10px;
+            background: #667eea;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5563d6;
+        }
+
+        .msg {
+            margin-top: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .switch {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .switch span {
+            color: #667eea;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN FORM -->
+<div class="card" id="loginBox">
+    <h2>Login</h2>
+
+    <input type="text" id="loginUsername" placeholder="Username">
+    <input type="password" id="loginPassword" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+    <div class="msg" id="loginMsg"></div>
+
+    <div class="switch">
+        New user? <span onclick="showRegister()">Register</span>
+    </div>
+</div>
+
+<!-- REGISTER FORM -->
+<div class="card hidden" id="registerBox">
+    <h2>Register</h2>
+
+    <input type="text" id="regUsername" placeholder="Username">
+    <input type="password" id="regPassword" placeholder="Password">
+
+    <button onclick="register()">Create Account</button>
+    <div class="msg" id="regMsg"></div>
+
+    <div class="switch">
+        Already have an account? <span onclick="showLogin()">Login</span>
+    </div>
+</div>
+
+<script>
+    const BASE_URL = "http://localhost:8080";
+
+    function showRegister() {
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("registerBox").classList.remove("hidden");
+    }
+
+    function showLogin() {
+        document.getElementById("registerBox").classList.add("hidden");
+        document.getElementById("loginBox").classList.remove("hidden");
+    }
+
+    function register() {
+        const username = document.getElementById("regUsername").value;
+        const password = document.getElementById("regPassword").value;
+
+        fetch(BASE_URL + "/adduser", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ username, password })
+        })
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("regMsg").innerText = data;
+            })
+            .catch(() => {
+                document.getElementById("regMsg").innerText = "Registration failed";
+            });
+    }
+
+    function login() {
+        const username = document.getElementById("loginUsername").value;
+        const password = document.getElementById("loginPassword").value;
+
+        fetch(BASE_URL + "/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ username, password })
+        })
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("loginMsg").innerText = data;
+            })
+            .catch(() => {
+                document.getElementById("loginMsg").innerText = "Login failed";
+            });
+    }
+</script>
+
+</body>
+</html>
