@@ -4,9 +4,10 @@ import com.srithesh.springrestmvc.Model.Home;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface HomeRepo extends JpaRepository<Home,Integer> {
 
-    Home findByUsername(String username);
-
+    Optional<Home> findByUsernameAndPassword(String username, String password);
 }
